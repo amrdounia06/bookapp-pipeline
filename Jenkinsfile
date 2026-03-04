@@ -46,20 +46,14 @@ pipeline {
                 bat 'npm test'
             }
             post {
-                success { echo '✅ Tests passed!' }
-                failure { echo '❌ Tests failed!' }
+                success { echo ' Tests passed!' }
+                failure { echo ' Tests failed!' }
             }
         }
 
         stage('Build Docker Image') {
             steps {
                 bat "docker build -t ${IMAGE_NAME}:latest ."
-            }
-        }
-
-        stage('Approval') {
-            steps {
-                input message: "Deploy ${IMAGE_NAME} to production?", ok: 'Approve'
             }
         }
 
@@ -77,9 +71,9 @@ pipeline {
                         returnStdout: true
                     ).trim()
                     if (result.contains('true')) {
-                        echo "✅ Container is running!"
+                        echo " Container is running!"
                     } else {
-                        error("❌ Container is NOT running!")
+                        error(" Container is NOT running!")
                     }
                 }
             }
