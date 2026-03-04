@@ -20,6 +20,8 @@ pipeline {
 
         stage('Cleanup') {
             steps {
+                // Supprime tout le workspace avant de commencer
+                deleteDir()
                 bat """
                     docker stop ${CONTAINER_NAME} 2>nul || echo "No container to stop"
                     docker rm ${CONTAINER_NAME} 2>nul || echo "No container to remove"
@@ -44,8 +46,8 @@ pipeline {
                 bat 'npm test'
             }
             post {
-                success { echo 'Tests passed!' }
-                failure { echo 'Tests failed!' }
+                success { echo '✅ Tests passed!' }
+                failure { echo '❌ Tests failed!' }
             }
         }
 
@@ -71,7 +73,7 @@ pipeline {
             steps {
                 script {
                     def result = bat(
-                        script: "docker inspect -f {{.State.Running}} ${CONTAINER_NAME}",
+                        script: "docker inspect -f \"{{.State.Running}}\" ${CONTAINER_NAME}",
                         returnStdout: true
                     ).trim()
                     if (result.contains('true')) {
